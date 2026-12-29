@@ -5,19 +5,12 @@ import com.google.api.client.http.javanet.NetHttpTransport
 import com.google.api.client.json.gson.GsonFactory
 import io.github.rubenquadros.timetowish.db.di.DatabaseModule
 import io.github.rubenquadros.timetowish.server.core.httpClient
-import io.ktor.client.HttpClient
-import io.ktor.client.plugins.defaultRequest
-import io.ktor.client.request.headers
-import io.ktor.http.ContentType
-import io.ktor.http.HttpHeaders
-import io.ktor.http.URLProtocol
-import io.ktor.http.contentType
+import io.ktor.client.*
+import io.ktor.client.plugins.*
+import io.ktor.client.request.*
+import io.ktor.http.*
 import io.ktor.server.application.*
-import org.koin.core.annotation.ComponentScan
-import org.koin.core.annotation.Factory
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Named
-import org.koin.core.annotation.Single
+import org.koin.core.annotation.*
 import org.koin.ksp.generated.module
 import org.koin.ktor.plugin.Koin
 import org.koin.logger.slf4jLogger
@@ -41,20 +34,6 @@ class ServerModule {
             NetHttpTransport(),
             GsonFactory()
         ).setAudience(listOf(getWebLoginKey())).build()
-    }
-
-    @Single @Named("gemini")
-    fun provideGeminiHttpClient(): HttpClient {
-        return httpClient.config {
-            defaultRequest {
-                url {
-                    host = "generativelanguage.googleapis.com/v1beta"
-                    protocol = URLProtocol.HTTPS
-                }
-
-                contentType(ContentType.Application.Json)
-            }
-        }
     }
 
     @Single @Named("unsplash")

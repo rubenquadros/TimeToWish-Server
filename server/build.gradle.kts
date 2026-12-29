@@ -28,6 +28,8 @@ dependencies {
 
     implementation(libs.google.client)
 
+    implementation(libs.google.adk)
+
     implementation(project(":database"))
 
     testImplementation(libs.koin.test)
