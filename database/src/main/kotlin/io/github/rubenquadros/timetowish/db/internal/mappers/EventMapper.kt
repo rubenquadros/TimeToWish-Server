@@ -2,7 +2,7 @@ package io.github.rubenquadros.timetowish.db.internal.mappers
 
 import io.github.rubenquadros.timetowish.db.model.DbEvent
 
-fun Map<String, Any>.toDbEvent(): DbEvent {
+internal fun Map<String, Any>.toDbEvent(): DbEvent {
     return DbEvent(
         id = this["id"].toString(),
         userId = this["userId"].toString(),
