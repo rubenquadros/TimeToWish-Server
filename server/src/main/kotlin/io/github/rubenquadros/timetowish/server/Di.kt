@@ -36,20 +36,6 @@ class ServerModule {
         ).setAudience(listOf(getWebLoginKey())).build()
     }
 
-    @Single @Named("gemini")
-    fun provideGeminiHttpClient(): HttpClient {
-        return httpClient.config {
-            defaultRequest {
-                url {
-                    host = "generativelanguage.googleapis.com/v1beta"
-                    protocol = URLProtocol.HTTPS
-                }
-
-                contentType(ContentType.Application.Json)
-            }
-        }
-    }
-
     @Single @Named("unsplash")
     fun provideUnsplashHttpClient(): HttpClient {
         return httpClient.config {

@@ -1,6 +1,5 @@
 package io.github.rubenquadros.timetowish.server.wishes
 
-import io.github.rubenquadros.timetowish.server.ai.Content
 import io.github.rubenquadros.timetowish.server.utils.getUserId
 import io.ktor.server.request.receive
 import io.ktor.server.resources.post
